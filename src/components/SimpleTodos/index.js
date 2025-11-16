@@ -1,47 +1,71 @@
 import {Component} from 'react'
+
 import TodoItem from '../TodoItem'
+
 import './index.css'
 
 class SimpleTodos extends Component {
   state = {
     todosList: [
       {id: 1, title: 'Book the ticket for today evening', completed: false},
+
       {
         id: 2,
+
         title: 'Rent the movie for tomorrow movie night',
+
         completed: false,
       },
+
       {
         id: 3,
+
         title: 'Confirm the slot for the yoga session tomorrow morning',
+
         completed: false,
       },
+
       {id: 4, title: 'Drop the parcel at Bloomingdale', completed: false},
+
       {id: 5, title: 'Order fruits on Big Basket', completed: false},
+
       {id: 6, title: 'Fix the production issue', completed: false},
+
       {id: 7, title: 'Confirm my slot for Saturday Night', completed: false},
+
       {id: 8, title: 'Get essentials for Sunday car wash', completed: false},
     ],
+
     newTodoTitle: '',
-    newTodoCount: 1,
   }
 
+  // Extract title + count from single input
+
+  handleChange = e => {
+    this.setState({[e.target.name]: e.target.value})
+  }
+
+  // Creates multiple todos
+
   handleAddTodo = () => {
-    const {newTodoTitle, newTodoCount} = this.state
-    const newTodos = Array.from({length: newTodoCount}, (_, i) => ({
+    const {newTodoTitle} = this.state
+    // Extract number from the end of the input
+    const match = newTodoTitle.match(/(.*?)(\d+)$/)
+    let title = newTodoTitle
+    let count = 1
+    if (match) {
+      title = match[1].trim()
+      count = parseInt(match[2], 10)
+    }
+    const newTodos = Array.from({length: count}, (_, i) => ({
       id: Date.now() + i,
-      title: newTodoTitle,
+      title,
       completed: false,
     }))
     this.setState(prevState => ({
       todosList: [...prevState.todosList, ...newTodos],
       newTodoTitle: '',
-      newTodoCount: 1,
     }))
-  }
-
-  handleChange = e => {
-    this.setState({[e.target.name]: e.target.value})
   }
 
   deleteTodo = id => {
@@ -59,7 +83,8 @@ class SimpleTodos extends Component {
   }
 
   render() {
-    const {todosList, newTodoTitle, newTodoCount} = this.state
+    const {todosList, newTodoTitle} = this.state
+
     return (
       <div className="container">
         <div className="inner-container">
@@ -68,12 +93,12 @@ class SimpleTodos extends Component {
             <input
               type="text"
               name="newTodoTitle"
+              placeholder="Enter todo title"
               value={newTodoTitle}
               onChange={this.handleChange}
-              placeholder="Enter todo title"
             />
 
-            <button onClick={this.handleAddTodo} type="button">
+            <button type="button" onClick={this.handleAddTodo}>
               Add
             </button>
           </div>
